@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import sobreDrVitor from '../assets/images/sobre-dr-vitor.jpg';
+import iconDoctor from '../assets/images/icon-doctor.png';
+import { SITE } from '../data/site';
+
+export interface Props {
+  ctaLabel?: string;
+  sectionId?: string;
+}
+
+const { ctaLabel = 'Continue lendo →', sectionId = 'sobre' } = Astro.props;
+---
+
+<section
+  id={sectionId}
+  class="py-16 sm:py-24 bg-white scroll-mt-24 [content-visibility:auto] [contain-intrinsic-size:auto_540px]"
+>
+  <div class="mx-auto max-w-[1140px] px-5 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <!-- Left photo + overlapping bronze badge -->
+      <div class="lg:col-span-6 relative pb-8 sm:pb-10 lg:pr-6">
+        <div class="overflow-hidden rounded-sm shadow-sm">
+          <Image
+            src={sobreDrVitor}
+            alt={`${SITE.name} — ${SITE.specialty}`}
+            width={800}
+            height={533}
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto object-cover"
+          />
+        </div>
+        <div
+          class="absolute right-0 bottom-0 flex h-24 w-28 sm:h-26 sm:w-30 items-center justify-center bg-bronze shadow-md rounded-xs"
+          aria-hidden="true"
+        >
+          <Image
+            src={iconDoctor}
+            alt=""
+            width={64}
+            height={64}
+            format="webp"
+            quality={85}
+            loading="lazy"
+            decoding="async"
+            class="h-14 w-14 object-contain"
+          />
+        </div>
+      </div>
+
+      <!-- Right bio summary -->
+      <div class="lg:col-span-6">
+        <p class="text-xs sm:text-[13px] font-medium uppercase tracking-[0.28em] text-[#8B6545] mb-3">
+          {SITE.crm}
+        </p>
+
+        <h2 class="font-heading text-3xl sm:text-[42px] font-semibold text-ink leading-[1.2] mb-6">
+          {SITE.name}
+        </h2>
+
+        <ul class="space-y-4 text-[16px] leading-relaxed text-muted">
+          {SITE.credentialsShort.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <span class="text-ink shrink-0 font-medium" aria-hidden="true">→</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8">
+          <a
+            href="/sobre/"
+            class="inline-flex items-center gap-2 text-[15px] font-medium text-ink hover:text-[#8B6545] transition-colors py-2"
+          >
+            <span>{ctaLabel}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

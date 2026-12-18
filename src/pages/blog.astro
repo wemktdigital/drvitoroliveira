@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import CtaKneePainSection from '../components/CtaKneePainSection.astro';
+import { SITE } from '../data/site';
+import { getInternalBannerImage } from '../utils/heroImages';
+
+const banner = await getInternalBannerImage('sport');
+
+const posts = (await getCollection('blog', ({ data }) => !data.hidden && !data.draft)).sort(
+  (a, b) => (b.data.date?.getTime() || 0) - (a.data.date?.getTime() || 0)
+);
+
+const illustratedPosts = posts.filter((p) => Boolean(p.data.img));
+const textPosts = posts.filter((p) => !p.data.img);
+
+function formatDate(d?: Date) {
+  if (!d) return '';
+  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+---
+
+<Layout
+  title={`Blog - ${SITE.name}`}
+  description={`Artigos informativos sobre saúde do joelho, cirurgia, lesões esportivas e tratamentos ortopédicos pelo ${SITE.name}.`}
+  preloadHeroDesktop={banner.desktop.src}
+  preloadHeroMobile={banner.mobile.src}
+>
+  <PageBanner
+    title="Blog"
+    desktopSrc={banner.desktop.src}
+    mobileSrc={banner.mobile.src}
+  />
+
+  <section class="py-16 sm:py-24 bg-white">
+    <div class="mx-auto max-w-[1140px] px-5 sm:px-6">
+      {illustratedPosts.length > 0 && (
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {illustratedPosts.map((post) => (
+            <article class="flex flex-col text-center group">
+              <a
+                href={`/${post.id}/`}
+                class="block overflow-hidden rounded-xs aspect-[3/2] bg-surface mb-5"
+              >
+                {post.data.img && (
+                  <Image
+                    src={post.data.img}
+                    alt={post.data.title}
+                    width={600}
+                    height={400}
+                    format="webp"
+                    quality={78}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                )}
+              </a>
+              <h2 class="font-body text-lg font-medium text-ink leading-snug px-2">
+                <a href={`/${post.id}/`} class="hover:text-[#8B6545] transition-colors">
+                  {post.data.title}
+                </a>
+              </h2>
+              <p class="mt-3 text-[15px] leading-relaxed text-muted px-2 line-clamp-3">
+                {post.data.excerpt}
+              </p>
+              <div class="mt-5">
+                <a
+                  href={`/${post.id}/`}
+                  class="inline-flex items-center gap-1.5 text-[15px] font-medium text-ink hover:text-[#8B6545] transition-colors py-1.5 px-3"
+                >
+                  <span>Continue lendo →</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {textPosts.length > 0 && (
+        <div class="mt-20 pt-14 border-t border-gray-200">
+          <div class="mb-10">
+            <p class="text-xs uppercase tracking-[0.28em] text-[#8B6545] font-medium mb-2">
+              Guia de Saúde do Joelho
+            </p>
+            <h2 class="font-heading text-2xl sm:text-3xl font-semibold text-ink">
+              Artigos e orientações completas
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {textPosts.map((post) => (
+              <article class="rounded-lg border border-gray-200 bg-white p-6 hover:border-bronze transition-colors flex flex-col justify-between">
+                <div>
+                  {post.data.date && (
+                    <p class="text-xs font-medium uppercase tracking-wider text-[#8B6545] mb-2">
+                      {formatDate(post.data.date)}
+                      {post.data.audio && ' • Com áudio'}
+                    </p>
+                  )}
+                  <h3 class="font-heading text-lg font-semibold text-ink leading-snug">
+                    <a href={`/${post.id}/`} class="hover:text-[#8B6545] transition-colors">
+                      {post.data.title}
+                    </a>
+                  </h3>
+                  <p class="mt-2.5 text-sm leading-relaxed text-muted line-clamp-3">
+                    {post.data.excerpt}
+                  </p>
+                </div>
+                <div class="mt-4">
+                  <a
+                    href={`/${post.id}/`}
+                    class="inline-flex items-center gap-1.5 text-sm font-medium text-navy hover:text-[#8B6545] transition-colors py-1.5"
+                  >
+                    <span>Ler artigo completo →</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <CtaKneePainSection />
+</Layout>

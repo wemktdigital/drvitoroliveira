@@ -1,5 +1,37 @@
 ---
-import html from "../not-found.html?raw";
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
 ---
 
-<Fragment set:html={html} />
+<Layout
+  title={`Página não encontrada - ${SITE.name}`}
+  description="A página solicitada não foi encontrada."
+  noindex={true}
+>
+  <section class="bg-navy-dark pt-40 pb-28 text-center text-white">
+    <div class="mx-auto max-w-xl px-5 sm:px-6">
+      <p class="text-xs uppercase tracking-[0.3em] text-bronze mb-3">Erro 404</p>
+      <h1 class="font-heading text-4xl sm:text-5xl font-semibold text-white">
+        Página não encontrada
+      </h1>
+      <p class="mt-4 text-base text-white/85 leading-relaxed">
+        O conteúdo que você procura pode ter sido movido ou não está mais disponível.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="/"
+          class="rounded bg-white px-6 py-3 text-sm font-medium text-ink hover:bg-surface transition-colors"
+        >
+          Voltar para a Home
+        </a>
+        <a
+          href={SITE.whatsappObrigadoHref}
+          data-astro-reload
+          class="capturar-whatsapp whatsapp inline-flex items-center gap-2 rounded bg-[#C4A082] hover:bg-[#B08C6D] px-6 py-3 text-sm font-medium text-white transition-colors"
+        >
+          <span class="whatsapp">Falar pelo WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

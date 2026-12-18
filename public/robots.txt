@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /obrigado/
+Disallow: /obrigado-cirurgia-do-joelho/
+Disallow: /obrigado-viscossuplementacao/
+Disallow: /obrigado-videoartroscopia/
 
-Sitemap: https://drvitoroliveira.com/sitemap.xml
+Sitemap: https://drvitoroliveira.com/sitemap-index.xml

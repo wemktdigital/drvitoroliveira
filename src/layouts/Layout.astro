@@ -1,0 +1,207 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { SITE } from '../data/site';
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  noindex?: boolean;
+  deferGtm?: boolean;
+  preloadHeroDesktop?: string;
+  preloadHeroMobile?: string;
+  ogType?: 'website' | 'article';
+  schema?: Record<string, unknown>;
+  hideFloatingWa?: boolean;
+  whatsappHref?: string;
+}
+
+const {
+  title,
+  description = `${SITE.name} — ${SITE.specialty}. ${SITE.tagline} em Campo Grande/MS.`,
+  canonical = new URL(Astro.url.pathname, SITE.url).toString(),
+  noindex = false,
+  deferGtm = true,
+  preloadHeroDesktop,
+  preloadHeroMobile,
+  ogType = 'website',
+  schema,
+  hideFloatingWa = false,
+  whatsappHref = SITE.whatsappObrigadoHref,
+} = Astro.props;
+
+const basePhysicianSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Physician',
+  name: SITE.name,
+  url: SITE.url,
+  description: `${SITE.specialty}. ${SITE.tagline}.`,
+  medicalSpecialty: 'Orthopedic',
+  telephone: '+556733272365',
+  email: SITE.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Av. Afonso Pena 4785 - Sala 502 (Edifício The Place)',
+    addressLocality: 'Campo Grande',
+    addressRegion: 'MS',
+    postalCode: '79040-010',
+    addressCountry: 'BR',
+  },
+  sameAs: [SITE.socials.facebook, SITE.socials.instagram, SITE.socials.youtube],
+};
+
+const jsonLdString = JSON.stringify(schema ? [basePhysicianSchema, schema] : basePhysicianSchema);
+const gtmId = SITE.gtmId;
+const gtagId = SITE.gtagId;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {preloadHeroMobile && (
+      <link
+        rel="preload"
+        as="image"
+        href={preloadHeroMobile}
+        media="(max-width: 767px)"
+        fetchpriority="high"
+      />
+    )}
+    {preloadHeroDesktop && (
+      <link
+        rel="preload"
+        as="image"
+        href={preloadHeroDesktop}
+        media="(min-width: 768px)"
+        fetchpriority="high"
+      />
+    )}
+
+    <script is:inline define:vars={{ gtmId, gtagId, deferGtm }}>
+      (function () {
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = window.gtag || gtag;
+
+        function loadTags() {
+          if (window.__tagsLoaded) return;
+          window.__tagsLoaded = true;
+
+          if (gtmId) {
+            window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = document.getElementsByTagName('script')[0];
+            var j = document.createElement('script');
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+            if (f && f.parentNode) f.parentNode.insertBefore(j, f);
+            else document.head.appendChild(j);
+          }
+
+          if (gtagId) {
+            var g = document.createElement('script');
+            g.async = true;
+            g.src = 'https://www.googletagmanager.com/gtag/js?id=' + gtagId;
+            document.head.appendChild(g);
+            gtag('js', new Date());
+            gtag('config', gtagId);
+          }
+        }
+
+        if (!deferGtm) {
+          loadTags();
+        } else {
+          var events = ['pointerdown', 'keydown', 'scroll', 'touchstart', 'click'];
+          var onInteract = function () {
+            events.forEach(function (ev) {
+              window.removeEventListener(ev, onInteract, { passive: true });
+            });
+            loadTags();
+          };
+          events.forEach(function (ev) {
+            window.addEventListener(ev, onInteract, { passive: true, once: true });
+          });
+          window.setTimeout(loadTags, 2800);
+        }
+      })();
+    </script>
+
+    <ClientRouter />
+    <script type="application/ld+json" set:html={jsonLdString} />
+  </head>
+  <body class="bg-white text-muted antialiased selection:bg-bronze/30 selection:text-ink">
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"
+      ></iframe>
+    </noscript>
+
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded focus:bg-navy focus:px-4 focus:py-2 focus:text-white focus:outline-2 focus:outline-bronze"
+    >
+      Ir para o conteúdo
+    </a>
+
+    <Header whatsappHref={whatsappHref} />
+
+    <main id="content">
+      <slot />
+    </main>
+
+    <Footer whatsappHref={whatsappHref} />
+
+    {!hideFloatingWa && <FloatingWhatsApp whatsappHref={whatsappHref} />}
+
+    <script is:inline>
+      function syncTrackingClasses() {
+        var configs = [
+          { selector: '.capturar-whatsapp', cls: 'whatsapp' },
+          { selector: '.capturar-telefone', cls: 'telefone' },
+        ];
+        configs.forEach(function (cfg) {
+          document.querySelectorAll(cfg.selector).forEach(function (el) {
+            el.classList.add(cfg.cls);
+            el.querySelectorAll('span, svg, path').forEach(function (child) {
+              child.classList.add(cfg.cls);
+            });
+          });
+        });
+      }
+      document.addEventListener('astro:page-load', syncTrackingClasses);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncTrackingClasses);
+      } else {
+        syncTrackingClasses();
+      }
+    </script>
+  </body>
+</html>

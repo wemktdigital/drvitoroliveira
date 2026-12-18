@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import TreatmentCard from '../../components/TreatmentCard.astro';
+import CtaKneePainSection from '../../components/CtaKneePainSection.astro';
+import { SITE } from '../../data/site';
+import { TRATAMENTOS } from '../../data/tratamentos';
+import { getInternalBannerImage } from '../../utils/heroImages';
+
+interface CategoryDef {
+  slug: string;
+  name: string;
+  matchCategory?: string;
+}
+
+const CATEGORIES: CategoryDef[] = [
+  { slug: 'blog', name: 'Blog', matchCategory: 'Blog' },
+  { slug: 'uncategorized', name: 'Artigos sobre Joelho', matchCategory: 'Uncategorized' },
+  { slug: 'cirugia-do-joelho', name: 'Cirurgia do Joelho' },
+  { slug: 'videoartroscopia', name: 'Videoartroscopia' },
+  { slug: 'viscossuplementacao', name: 'Viscossuplementação' },
+];
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'blog' }, props: { category: { slug: 'blog', name: 'Blog', matchCategory: 'Blog' } } },
+    { params: { slug: 'uncategorized' }, props: { category: { slug: 'uncategorized', name: 'Artigos sobre Joelho', matchCategory: 'Uncategorized' } } },
+    { params: { slug: 'cirugia-do-joelho' }, props: { category: { slug: 'cirugia-do-joelho', name: 'Cirurgia do Joelho' } } },
+    { params: { slug: 'videoartroscopia' }, props: { category: { slug: 'videoartroscopia', name: 'Videoartroscopia' } } },
+    { params: { slug: 'viscossuplementacao' }, props: { category: { slug: 'viscossuplementacao', name: 'Viscossuplementação' } } },
+  ];
+}
+
+interface Props {
+  category: CategoryDef;
+}
+
+const { category } = Astro.props;
+const banner = await getInternalBannerImage('sport');
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.hidden && !data.draft)).sort(
+  (a, b) => (b.data.date?.getTime() || 0) - (a.data.date?.getTime() || 0)
+);
+
+const matchingPosts = category.matchCategory
+  ? allPosts.filter((p) =>
+      (p.data.categories || []).some(
+        (c) => c.toLowerCase() === category.matchCategory?.toLowerCase()
+      )
+    )
+  : [];
+
+const matchingTratamentos = TRATAMENTOS.filter((t) => t.categorySlug === category.slug);
+---
+
+<Layout
+  title={`${category.name} - ${SITE.name}`}
+  description={`Conteúdos e especialidades na categoria ${category.name} — ${SITE.name}.`}
+  preloadHeroDesktop={banner.desktop.src}
+  preloadHeroMobile={banner.mobile.src}
+>
+  <PageBanner
+    title={category.name}
+    desktopSrc={banner.desktop.src}
+    mobileSrc={banner.mobile.src}
+  />
+
+  <section class="py-16 sm:py-24 bg-white">
+    <div class="mx-auto max-w-[1140px] px-5 sm:px-6">
+      {matchingTratamentos.length > 0 && (
+        <div class="mb-14">
+          <h2 class="font-heading text-2xl font-semibold text-ink mb-6">
+            Especialidades relacionadas
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {matchingTratamentos.map((item) => (
+              <TreatmentCard item={item} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {matchingPosts.length > 0 && (
+        <div>
+          <h2 class="sr-only">Artigos da categoria {category.name}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {matchingPosts.map((post) => (
+              <article class="rounded-lg border border-gray-200 bg-white overflow-hidden flex flex-col justify-between">
+                <div>
+                  {post.data.img && (
+                    <a href={`/${post.id}/`} class="block aspect-[3/2] bg-surface overflow-hidden">
+                      <Image
+                        src={post.data.img}
+                        alt={post.data.title}
+                        width={600}
+                        height={400}
+                        format="webp"
+                        quality={78}
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-cover"
+                      />
+                    </a>
+                  )}
+                  <div class="p-6">
+                    <h3 class="font-heading text-lg font-semibold text-ink leading-snug">
+                      <a href={`/${post.id}/`} class="hover:text-[#8B6545] transition-colors">
+                        {post.data.title}
+                      </a>
+                    </h3>
+                    <p class="mt-3 text-sm text-muted leading-relaxed line-clamp-3">
+                      {post.data.excerpt}
+                    </p>
+                  </div>
+                </div>
+                <div class="px-6 pb-6">
+                  <a
+                    href={`/${post.id}/`}
+                    class="inline-flex items-center gap-1.5 text-sm font-medium text-navy hover:text-[#8B6545] transition-colors py-1.5"
+                  >
+                    <span>Continue lendo →</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="mt-12 text-center">
+        <a
+          href="/blog/"
+          class="inline-flex items-center gap-2 text-[15px] font-medium text-ink hover:text-[#8B6545] transition-colors py-2"
+        >
+          <span>Ver todos os artigos do Blog →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaKneePainSection />
+</Layout>

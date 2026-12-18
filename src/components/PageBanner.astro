@@ -1,0 +1,53 @@
+---
+export interface Props {
+  title: string;
+  subtitle?: string;
+  desktopSrc: string;
+  mobileSrc: string;
+  align?: 'center' | 'left';
+}
+
+const { title, subtitle, desktopSrc, mobileSrc, align = 'center' } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-navy-dark pt-36 pb-16 sm:pt-44 sm:pb-20">
+  <picture class="pointer-events-none absolute inset-0 h-full w-full">
+    <source media="(max-width: 767px)" srcset={mobileSrc} type="image/webp" />
+    <img
+      src={desktopSrc}
+      alt=""
+      aria-hidden="true"
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+      class="h-full w-full object-cover object-center opacity-30"
+    />
+  </picture>
+
+  <div
+    class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1D334E]/85 via-[#1D334E]/82 to-[#1D334E]/92"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class:list={[
+      'relative z-10 mx-auto px-5 sm:px-6',
+      align === 'left' ? 'max-w-[820px] text-left' : 'max-w-[960px] text-center',
+    ]}
+  >
+    <h1 class="font-heading text-3xl sm:text-4xl md:text-[42px] font-semibold text-bronze leading-[1.25]">
+      {title}
+    </h1>
+
+    <div
+      class:list={['mt-5 h-[2px] w-14 bg-bronze', align === 'center' && 'mx-auto']}
+      aria-hidden="true"
+    ></div>
+
+    {subtitle && (
+      <p class="mt-4 text-base sm:text-lg text-white/90 max-w-2xl leading-relaxed">
+        {subtitle}
+      </p>
+    )}
+  </div>
+</section>

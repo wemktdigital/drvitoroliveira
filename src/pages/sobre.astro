@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import CtaKneePainSection from '../components/CtaKneePainSection.astro';
+import { SITE } from '../data/site';
+import { getInternalBannerImage } from '../utils/heroImages';
+
+const banner = await getInternalBannerImage('clinic');
+---
+
+<Layout
+  title={`Sobre - ${SITE.name}`}
+  description={`${SITE.crm}. Conheça a formação acadêmica e trajetória do ${SITE.name}, ${SITE.specialty} em Campo Grande/MS.`}
+  preloadHeroDesktop={banner.desktop.src}
+  preloadHeroMobile={banner.mobile.src}
+>
+  <PageBanner
+    title={SITE.name}
+    desktopSrc={banner.desktop.src}
+    mobileSrc={banner.mobile.src}
+  />
+
+  <section class="py-16 sm:py-24 bg-white">
+    <div class="mx-auto max-w-[780px] px-5 sm:px-6">
+      <p class="text-xs sm:text-sm font-medium uppercase tracking-[0.28em] text-[#8B6545] mb-8">
+        {SITE.crm}
+      </p>
+
+      <ul class="space-y-5 text-[16px] sm:text-[17px] leading-relaxed text-muted">
+        {SITE.credentialsFull.map((item) => (
+          <li class="flex items-start gap-3">
+            <span class="text-ink font-medium shrink-0" aria-hidden="true">→</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-12 pt-8 border-t border-gray-200 flex flex-wrap items-center gap-4">
+        <a
+          href={SITE.whatsappObrigadoHref}
+          data-astro-reload
+          class="capturar-whatsapp whatsapp inline-flex items-center gap-2 rounded bg-[#C4A082] hover:bg-[#B08C6D] px-7 py-3.5 text-[15px] font-medium text-white transition-all duration-200 active:scale-[0.98]"
+        >
+          <span class="whatsapp">Agendar consulta →</span>
+        </a>
+        <a
+          href="/tratamentos/"
+          class="inline-flex items-center gap-2 rounded border border-navy/25 px-6 py-3.5 text-[15px] font-medium text-ink hover:bg-surface transition-colors"
+        >
+          <span>Conhecer tratamentos</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaKneePainSection />
+</Layout>

@@ -1,7 +1,19 @@
 import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://drvitoroliveira.com',
-  output: 'static',
   trailingSlash: 'always',
+  output: 'static',
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.includes('/obrigado') &&
+        !page.includes('/404'),
+    }),
+  ],
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

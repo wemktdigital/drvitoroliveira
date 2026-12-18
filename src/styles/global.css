@@ -1,0 +1,268 @@
+@import "tailwindcss";
+@import "@fontsource/lora/400.css";
+@import "@fontsource/lora/600.css";
+@import "@fontsource/lora/700.css";
+@import "@fontsource/roboto/300.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+
+@theme {
+  --color-navy: #1D334E;
+  --color-navy-dark: #15253A;
+  --color-ink: #1F2839;
+  --color-bronze: #C4A082;
+  --color-bronze-dark: #A68262;
+  --color-bronze-accessible: #8B6545;
+  --color-muted: #5E626B;
+  --color-surface: #F7F8FA;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #1DA851;
+
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
+  --font-heading: "Lora", Georgia, "Times New Roman", serif;
+  --font-body: "Roboto", system-ui, -apple-system, sans-serif;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--color-muted);
+    background-color: #ffffff;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Native 3D treatment flip card */
+.treatment-card {
+  perspective: 1000px;
+}
+.treatment-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  transition: transform 0.6s var(--ease-out-quart);
+  transform-style: preserve-3d;
+}
+.treatment-card:hover .treatment-card-inner,
+.treatment-card:focus-visible .treatment-card-inner {
+  transform: rotateY(180deg);
+}
+.treatment-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.treatment-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Pulsing ring for floating WhatsApp button */
+@keyframes wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+.wa-pulse-ring {
+  animation: wa-pulse 2.2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+/* Diagonal angled top divider for CTA banner */
+.angled-cta-clip {
+  clip-path: polygon(0 28px, 100% 0, 100% 100%, 0 100%);
+}
+@media (min-width: 768px) {
+  .angled-cta-clip {
+    clip-path: polygon(0 46px, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Native Blog Prose & Editorial Callouts (zero WP classes / zero inline styles) */
+.blog-article-body {
+  color: #374151;
+  font-size: 1.0625rem;
+  line-height: 1.82;
+}
+.blog-article-body > * + * {
+  margin-top: 1.25rem;
+}
+.blog-article-body h2 {
+  font-family: var(--font-heading);
+  color: var(--color-ink);
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+.blog-article-body h3 {
+  font-family: var(--font-heading);
+  color: var(--color-navy);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.blog-article-body p {
+  text-align: left;
+}
+.blog-article-body strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.blog-article-body a:not(.blog-wa-btn) {
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-decoration-color: var(--color-bronze);
+  text-underline-offset: 3px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.blog-article-body a:not(.blog-wa-btn):hover {
+  color: var(--color-bronze-accessible);
+}
+.blog-article-body ul,
+.blog-article-body ol {
+  padding-left: 1.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+}
+.blog-article-body ul {
+  list-style-type: disc;
+}
+.blog-article-body ol {
+  list-style-type: decimal;
+}
+.blog-article-body li + li {
+  margin-top: 0.5rem;
+}
+.blog-article-body blockquote {
+  border-left: 3px solid var(--color-bronze);
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-surface);
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-style: italic;
+  color: var(--color-ink);
+}
+.blog-article-body img {
+  border-radius: 0.5rem;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+}
+
+.blog-details {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background-color: #f8fafc;
+  padding: 1.125rem 1.35rem;
+  margin: 1.5rem 0;
+}
+.blog-details summary {
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.blog-details summary::-webkit-details-marker {
+  display: none;
+}
+.blog-details summary::after {
+  content: "+";
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-bronze-accessible);
+  font-weight: 500;
+  transition: transform 0.2s ease;
+}
+.blog-details[open] summary::after {
+  content: "−";
+}
+.blog-details > *:not(summary) {
+  margin-top: 0.9rem;
+  font-size: 0.975rem;
+}
+
+.blog-callout {
+  border: 1px solid #e5d5c5;
+  border-left: 4px solid var(--color-bronze);
+  background-color: #fbf7f3;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  margin: 1.75rem 0;
+  color: var(--color-ink);
+  font-size: 0.975rem;
+  line-height: 1.65;
+}
+.blog-callout--info {
+  border-color: #cbd5e1;
+  border-left-color: var(--color-navy);
+  background-color: #f8fafc;
+}
+.blog-callout p + p {
+  margin-top: 0.65rem;
+}
+
+.blog-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background-color: #166534;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-weight: 600;
+  font-size: 0.975rem;
+  padding: 0.875rem 1.75rem;
+  border-radius: 0.375rem;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  margin: 0.75rem 0;
+}
+.blog-wa-btn:hover {
+  background-color: #14532d;
+  color: #ffffff !important;
+}
+.blog-wa-btn:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .treatment-card-inner,
+  .wa-pulse-ring {
+    animation: none !important;
+    transition: none !important;
+  }
+}

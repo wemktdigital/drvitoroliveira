@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import stethoscopeBronze from '../assets/images/icon-stethoscope-bronze.png';
+import stethoscopeWhite from '../assets/images/icon-stethoscope-white.png';
+import type { Tratamento } from '../data/tratamentos';
+
+export interface Props {
+  item: Tratamento;
+}
+
+const { item } = Astro.props;
+---
+
+<a
+  href={`/especialidades/${item.slug}/`}
+  class="treatment-card block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy rounded-xs"
+>
+  <div class="treatment-card-inner">
+    <!-- Front face -->
+    <div class="treatment-card-face flex flex-col items-center justify-center text-center border border-bronze/80 bg-white px-6 py-10 shadow-[0_4px_18px_rgba(29,51,78,0.04)]">
+      <Image
+        src={stethoscopeBronze}
+        alt=""
+        aria-hidden="true"
+        width={60}
+        height={60}
+        format="webp"
+        quality={85}
+        loading="lazy"
+        decoding="async"
+        class="h-14 w-14 object-contain mb-5"
+      />
+      <h3 class="font-heading text-[21px] font-semibold text-ink leading-[1.35] mb-3">
+        {item.title}
+      </h3>
+      <p class="text-[15px] leading-relaxed text-muted">
+        {item.cardExcerpt}
+      </p>
+    </div>
+
+    <!-- Back face -->
+    <div
+      class="treatment-card-face treatment-card-back flex flex-col items-center justify-center text-center border border-navy bg-navy px-6 py-10 text-white shadow-lg"
+      aria-hidden="true"
+    >
+      <Image
+        src={stethoscopeWhite}
+        alt=""
+        width={60}
+        height={60}
+        format="webp"
+        quality={85}
+        loading="lazy"
+        decoding="async"
+        class="h-14 w-14 object-contain mb-5"
+      />
+      <p class="font-heading text-[21px] font-semibold text-white leading-[1.35] mb-3">
+        {item.title}
+      </p>
+      <p class="text-[15px] leading-relaxed text-white/90 mb-5">
+        {item.cardExcerpt}
+      </p>
+      <span class="inline-flex items-center gap-1.5 text-sm font-medium text-bronze">
+        Saiba mais →
+      </span>
+    </div>
+  </div>
+</a>

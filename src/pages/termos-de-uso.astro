@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { SITE } from '../data/site';
+import { getInternalBannerImage } from '../utils/heroImages';
+
+const banner = await getInternalBannerImage('clinic');
+---
+
+<Layout
+  title={`Termos de uso - ${SITE.name}`}
+  description={`Termos de Uso do site ${SITE.name}.`}
+  preloadHeroDesktop={banner.desktop.src}
+  preloadHeroMobile={banner.mobile.src}
+>
+  <PageBanner
+    title="Termos de Uso"
+    desktopSrc={banner.desktop.src}
+    mobileSrc={banner.mobile.src}
+  />
+
+  <section class="py-16 sm:py-20 bg-white">
+    <div class="mx-auto max-w-[780px] px-5 sm:px-6 space-y-8 text-[16px] leading-[1.8] text-muted">
+      {SITE.termsSections.map((sec) => (
+        <div class="space-y-3">
+          {sec.heading && (
+            <h2 class="font-heading text-xl sm:text-2xl font-semibold text-ink pt-2">
+              {sec.heading}
+            </h2>
+          )}
+          {sec.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>

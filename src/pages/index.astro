@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import AboutSection from '../components/AboutSection.astro';
+import TreatmentCard from '../components/TreatmentCard.astro';
+import ScheduleSection from '../components/ScheduleSection.astro';
+import StructureSection from '../components/StructureSection.astro';
+import CtaKneePainSection from '../components/CtaKneePainSection.astro';
+import { SITE } from '../data/site';
+import { HOME_TRATAMENTOS } from '../data/tratamentos';
+import { getHomeHeroImages } from '../utils/heroImages';
+
+const hero = await getHomeHeroImages();
+
+const allPosts = await getCollection('blog', ({ data }) => !data.hidden && !data.draft);
+const homePosts = allPosts
+  .filter((p) => Boolean(p.data.img))
+  .sort((a, b) => (b.data.date?.getTime() || 0) - (a.data.date?.getTime() || 0))
+  .slice(0, 3);
+---
+
+<Layout
+  title={`Home - ${SITE.name}`}
+  description={`${SITE.name} — ${SITE.specialty}. ${SITE.tagline} em Campo Grande/MS.`}
+  preloadHeroDesktop={hero.desktop.src}
+  preloadHeroMobile={hero.mobile.src}
+>
+  <HeroSection
+    desktopSrc={hero.desktop.src}
+    mobileSrc={hero.mobile.src}
+    desktopWidth={hero.desktop.attributes.width ?? 1600}
+    desktopHeight={hero.desktop.attributes.height ?? 1067}
+  />
+
+  <AboutSection ctaLabel="Continue lendo →" sectionId="sobre" />
+
+  <!-- Tratamentos (4 featured cards) -->
+  <section
+    id="tratamentos"
+    class="pt-8 pb-20 bg-white scroll-mt-24 [content-visibility:auto] [contain-intrinsic-size:auto_620px]"
+  >
+    <div class="mx-auto max-w-[1140px] px-5 sm:px-6">
+      <div class="mb-10">
+        <p class="text-xs sm:text-[13px] font-medium uppercase tracking-[0.28em] text-[#8B6545] mb-2">
+          Diagnósticos
+        </p>
+        <h2 class="font-heading text-3xl sm:text-[44px] font-semibold text-ink leading-tight">
+          Tratamentos
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {HOME_TRATAMENTOS.map((item) => (
+          <TreatmentCard item={item} />
+        ))}
+      </div>
+
+      <div class="mt-10 text-center">
+        <a
+          href="/tratamentos/"
+          class="inline-flex items-center gap-2 text-[15px] font-medium text-ink hover:text-[#8B6545] transition-colors py-2 px-4"
+        >
+          <span>Todos os tratamentos →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ScheduleSection sectionId="consulta" redirectPath="/obrigado/" />
+
+  <!-- Blog Informativo -->
+  <section
+    id="blog"
+    class="py-16 sm:py-24 bg-white scroll-mt-24 [content-visibility:auto] [contain-intrinsic-size:auto_680px]"
+  >
+    <div class="mx-auto max-w-[1140px] px-5 sm:px-6">
+      <div class="mb-10">
+        <p class="text-xs sm:text-[13px] font-medium uppercase tracking-[0.28em] text-[#8B6545] mb-2">
+          Blog
+        </p>
+        <h2 class="font-heading text-3xl sm:text-[44px] font-semibold text-ink leading-tight">
+          Informativo
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        {homePosts.map((post) => (
+          <article class="flex flex-col text-center group">
+            <a
+              href={`/${post.id}/`}
+              class="block overflow-hidden rounded-xs aspect-[3/2] bg-surface mb-5"
+            >
+              {post.data.img && (
+                <Image
+                  src={post.data.img}
+                  alt={post.data.title}
+                  width={600}
+                  height={400}
+                  format="webp"
+                  quality={78}
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              )}
+            </a>
+
+            <h3 class="font-body text-lg font-medium text-ink leading-snug px-2">
+              <a href={`/${post.id}/`} class="hover:text-[#8B6545] transition-colors">
+                {post.data.title}
+              </a>
+            </h3>
+
+            <p class="mt-3 text-[15px] leading-relaxed text-muted px-2 line-clamp-3">
+              {post.data.excerpt}
+            </p>
+
+            <div class="mt-5">
+              <a
+                href={`/${post.id}/`}
+                class="inline-flex items-center gap-1.5 text-[15px] font-medium text-ink hover:text-[#8B6545] transition-colors py-1.5 px-3"
+              >
+                <span>Continue lendo →</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a
+          href="/blog/"
+          class="inline-flex items-center gap-2 rounded bg-[#C4A082] hover:bg-[#B08C6D] px-7 py-3.5 text-[15px] font-medium text-white transition-all duration-200 active:scale-[0.98]"
+        >
+          <span>Ver todos →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <StructureSection sectionId="estrutura" />
+
+  <CtaKneePainSection />
+</Layout>

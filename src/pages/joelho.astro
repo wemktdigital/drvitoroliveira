@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import CtaKneePainSection from '../components/CtaKneePainSection.astro';
+import { SITE } from '../data/site';
+import { getInternalBannerImage } from '../utils/heroImages';
+
+const banner = await getInternalBannerImage('knee');
+---
+
+<Layout
+  title={`Joelho - ${SITE.name}`}
+  description="Entenda as principais patologias do joelho: Condropatia Patelar, Lesão Ligamentar, Lesões Meniscais e Artrose."
+  preloadHeroDesktop={banner.desktop.src}
+  preloadHeroMobile={banner.mobile.src}
+>
+  <PageBanner
+    title="Joelho"
+    desktopSrc={banner.desktop.src}
+    mobileSrc={banner.mobile.src}
+  />
+
+  <section class="py-16 sm:py-24 bg-white">
+    <div class="mx-auto max-w-[780px] px-5 sm:px-6 space-y-12">
+      {SITE.joelhoTopics.map((topic) => (
+        <article class="space-y-4">
+          <h2 class="font-body text-sm sm:text-[15px] font-medium uppercase tracking-[0.28em] text-[#8B6545]">
+            {topic.title}
+          </h2>
+          <p class="text-[16px] sm:text-[17px] leading-[1.8] text-muted">
+            {topic.text}
+          </p>
+        </article>
+      ))}
+
+      <div class="pt-6 border-t border-gray-200">
+        <a
+          href="/tratamentos/"
+          class="inline-flex items-center gap-2 text-[15px] font-medium text-ink hover:text-[#8B6545] transition-colors py-2"
+        >
+          <span>Conheça todos os tratamentos →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaKneePainSection />
+</Layout>

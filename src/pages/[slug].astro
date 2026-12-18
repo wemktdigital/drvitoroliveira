@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import CtaKneePainSection from '../components/CtaKneePainSection.astro';
+import { SITE } from '../data/site';
+import { getInternalBannerImage } from '../utils/heroImages';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const banner = await getInternalBannerImage('sport');
+
+const formattedDate = post.data.date
+  ? post.data.date.toLocaleDateString('pt-BR', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+  : null;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description || post.data.excerpt,
+  datePublished: post.data.date ? post.data.date.toISOString() : undefined,
+  author: {
+    '@type': 'Person',
+    name: SITE.name,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `${SITE.url}/${post.id}/`,
+  },
+};
+---
+
+<Layout
+  title={`${post.data.title} - ${SITE.name}`}
+  description={post.data.description || post.data.excerpt}
+  preloadHeroDesktop={banner.desktop.src}
+  preloadHeroMobile={banner.mobile.src}
+  ogType="article"
+  schema={articleSchema}
+>
+  <PageBanner
+    title={post.data.title}
+    desktopSrc={banner.desktop.src}
+    mobileSrc={banner.mobile.src}
+    align="left"
+  />
+
+  <article class="py-14 sm:py-20 bg-white">
+    <div class="mx-auto max-w-[820px] px-5 sm:px-6">
+      <!-- Breadcrumb & date -->
+      <nav aria-label="Navegação estrutural" class="mb-8 flex flex-wrap items-center gap-2 text-sm text-muted">
+        <a href="/" class="hover:text-navy underline-offset-4 hover:underline">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/" class="hover:text-navy underline-offset-4 hover:underline">Blog</a>
+        {formattedDate && (
+          <>
+            <span aria-hidden="true">•</span>
+            <time datetime={post.data.date?.toISOString().slice(0, 10)}>{formattedDate}</time>
+          </>
+        )}
+      </nav>
+
+      <!-- Featured image if present -->
+      {post.data.img && (
+        <figure class="mb-10 overflow-hidden rounded-lg shadow-sm">
+          <Image
+            src={post.data.img}
+            alt={post.data.title}
+            width={960}
+            height={640}
+            format="webp"
+            quality={80}
+            loading="eager"
+            decoding="async"
+            class="w-full h-auto object-cover"
+          />
+        </figure>
+      )}
+
+      <!-- Native audio narration player when audio exists -->
+      {post.data.audio && (
+        <div class="mb-10 rounded-xl border border-slate-200 bg-slate-50 p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <p class="font-heading text-base font-semibold text-ink">
+              🎧 Áudio do artigo
+            </p>
+            <p class="text-xs text-muted">Ouça a narração completa deste conteúdo</p>
+          </div>
+          <audio
+            controls
+            preload="none"
+            class="w-full"
+            aria-label={`Áudio do artigo: ${post.data.title}`}
+          >
+            <source src={post.data.audio} type="audio/mpeg" />
+            Seu navegador não suporta a reprodução de áudio.
+          </audio>
+        </div>
+      )}
+
+      <!-- Pure Markdown rendered content -->
+      <div class="blog-article-body">
+        <Content />
+      </div>
+
+      <!-- Back to Blog & CTA -->
+      <div class="mt-14 pt-8 border-t border-gray-200 flex flex-wrap items-center justify-between gap-4">
+        <a
+          href="/blog/"
+          class="inline-flex items-center gap-2 text-[15px] font-medium text-ink hover:text-[#8B6545] transition-colors py-2"
+        >
+          <span>← Voltar para o Blog</span>
+        </a>
+        <a
+          href={SITE.whatsappObrigadoHref}
+          data-astro-reload
+          class="capturar-whatsapp whatsapp inline-flex items-center gap-2 rounded bg-[#C4A082] hover:bg-[#B08C6D] px-6 py-3 text-[15px] font-medium text-white transition-all duration-200 active:scale-[0.98]"
+        >
+          <span class="whatsapp">Agendar avaliação com o Dr. Vitor</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <CtaKneePainSection />
+</Layout>

@@ -1,0 +1,49 @@
+---
+import { SITE } from '../data/site';
+
+export interface Props {
+  desktopSrc: string;
+  mobileSrc: string;
+  desktopWidth: number;
+  desktopHeight: number;
+}
+
+const { desktopSrc, mobileSrc, desktopWidth, desktopHeight } = Astro.props;
+---
+
+<section class="relative min-h-[78vh] md:min-h-[88vh] flex items-center justify-center overflow-hidden bg-navy-dark pt-28 pb-16">
+  <picture class="pointer-events-none absolute inset-0 h-full w-full">
+    <source media="(max-width: 767px)" srcset={mobileSrc} type="image/webp" />
+    <img
+      src={desktopSrc}
+      alt={`${SITE.name} em seu consultório em Campo Grande/MS`}
+      width={desktopWidth}
+      height={desktopHeight}
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+      class="h-full w-full object-cover object-[50%_22%]"
+    />
+  </picture>
+
+  <div
+    class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1D334E]/88 via-[#1D334E]/80 to-[#15253A]/90"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-[920px] px-5 sm:px-6 text-center pt-10">
+    <p class="font-display text-4xl sm:text-5xl md:text-[48px] font-bold tracking-tight text-white leading-[1.18]">
+      {SITE.name}
+    </p>
+
+    <h1 class="mt-3 font-heading text-2xl sm:text-3xl md:text-[38px] font-normal text-bronze leading-[1.35]">
+      {SITE.specialty}
+    </h1>
+
+    <div class="mx-auto my-6 h-[2px] w-14 bg-bronze" aria-hidden="true"></div>
+
+    <p class="text-base sm:text-lg text-white/95 font-normal tracking-wide max-w-xl mx-auto">
+      {SITE.tagline}
+    </p>
+  </div>
+</section>

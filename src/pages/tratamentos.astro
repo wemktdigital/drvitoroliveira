@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import TreatmentCard from '../components/TreatmentCard.astro';
+import CtaKneePainSection from '../components/CtaKneePainSection.astro';
+import { SITE } from '../data/site';
+import { TRATAMENTOS } from '../data/tratamentos';
+import { getInternalBannerImage } from '../utils/heroImages';
+
+const banner = await getInternalBannerImage('sport');
+---
+
+<Layout
+  title={`Tratamentos - ${SITE.name}`}
+  description={`Conheça os tratamentos e procedimentos realizados pelo ${SITE.name} em Campo Grande/MS: videoartroscopia, viscossuplementação, reconstrução ligamentar, reparo meniscal e prótese de joelho.`}
+  preloadHeroDesktop={banner.desktop.src}
+  preloadHeroMobile={banner.mobile.src}
+>
+  <PageBanner
+    title="Tratamentos"
+    desktopSrc={banner.desktop.src}
+    mobileSrc={banner.mobile.src}
+  />
+
+  <section class="py-16 sm:py-24 bg-white">
+    <div class="mx-auto max-w-[1140px] px-5 sm:px-6">
+      <h2 class="sr-only">Lista completa de tratamentos e especialidades</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {TRATAMENTOS.map((item) => (
+          <TreatmentCard item={item} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaKneePainSection />
+</Layout>
