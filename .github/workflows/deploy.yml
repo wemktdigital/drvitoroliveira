@@ -1,4 +1,4 @@
-name: Deploy Website (Vercel / cPanel FTP)
+name: Deploy Website
 
 on:
   push:
@@ -34,16 +34,16 @@ jobs:
         env:
           PUBLIC_GTM_ID: ${{ vars.PUBLIC_GTM_ID || secrets.PUBLIC_GTM_ID }}
 
+      # Publicação no NewServer é feita pelo cron com deploy key.
+      # Mantém o build no Actions (valida GTM) e só usa FTP se houver secret.
       - name: Check FTP credentials
         id: ftp_check
         run: |
           if [ -z "${{ secrets.FTP_SERVER }}" ]; then
             echo "has_ftp=false" >> $GITHUB_OUTPUT
-            echo "Aviso: Credenciais de FTP (FTP_SERVER) nao configuradas."
-            echo "Pulando sincronizacao FTP. O site permanece rodando normalmente na Vercel."
+            echo "FTP nao configurado — deploy no NewServer via cron."
           else
             echo "has_ftp=true" >> $GITHUB_OUTPUT
-            echo "Credenciais de FTP detectadas. Prosseguindo com deploy FTP..."
           fi
 
       - name: Deploy via FTP
