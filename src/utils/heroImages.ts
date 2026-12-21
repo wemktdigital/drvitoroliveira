@@ -24,8 +24,8 @@ export async function getInternalBannerImage(variant: InternalBannerVariant = 'k
   const src = BANNER_MAP[variant] || banner2;
   const dense = variant === 'knee';
   const [desktop, mobile] = await Promise.all([
-    getImage({ src, width: 1280, format: 'webp', quality: dense ? 42 : 56 }),
-    getImage({ src, width: dense ? 768 : 828, format: 'webp', quality: dense ? 38 : 54 }),
+    getImage({ src, width: dense ? 960 : 1280, format: 'webp', quality: dense ? 36 : 56 }),
+    getImage({ src, width: dense ? 640 : 828, format: 'webp', quality: dense ? 32 : 54 }),
   ]);
   return { desktop, mobile };
 }
