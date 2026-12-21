@@ -14,7 +14,7 @@ const { whatsappHref = SITE.whatsappObrigadoHref } = Astro.props;
   aria-label="Agendar consulta pelo WhatsApp"
   class="capturar-whatsapp whatsapp fixed right-5 bottom-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#1F8B4C] text-white shadow-[0_8px_24px_rgba(29,140,76,0.45)] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
 >
-  <span class="whatsapp wa-pulse-ring pointer-events-none absolute inset-0 rounded-full bg-[#25D366]/60" aria-hidden="true"></span>
+  <span class="whatsapp wa-pulse-ring pointer-events-none absolute inset-0 rounded-full bg-[#25D366]/60 opacity-0" aria-hidden="true" data-wa-pulse></span>
   <svg class="whatsapp relative z-10 h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path
       class="whatsapp"

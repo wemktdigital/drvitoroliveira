@@ -64,6 +64,26 @@ const gtagId = SITE.gtagId;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {preloadHeroMobile && (
+      <link
+        rel="preload"
+        as="image"
+        href={preloadHeroMobile}
+        type="image/webp"
+        media="(max-width: 767px)"
+        fetchpriority="high"
+      />
+    )}
+    {preloadHeroDesktop && (
+      <link
+        rel="preload"
+        as="image"
+        href={preloadHeroDesktop}
+        type="image/webp"
+        media="(min-width: 768px)"
+        fetchpriority="high"
+      />
+    )}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -80,25 +100,6 @@ const gtagId = SITE.gtagId;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-
-    {preloadHeroMobile && (
-      <link
-        rel="preload"
-        as="image"
-        href={preloadHeroMobile}
-        media="(max-width: 767px)"
-        fetchpriority="high"
-      />
-    )}
-    {preloadHeroDesktop && (
-      <link
-        rel="preload"
-        as="image"
-        href={preloadHeroDesktop}
-        media="(min-width: 768px)"
-        fetchpriority="high"
-      />
-    )}
 
     <script is:inline define:vars={{ gtmId, gtagId, deferGtm }}>
       (function () {
@@ -130,6 +131,9 @@ const gtagId = SITE.gtagId;
             gtag('js', new Date());
             gtag('config', gtagId);
           }
+
+          var pulse = document.querySelector('[data-wa-pulse]');
+          if (pulse) pulse.classList.remove('opacity-0');
         }
 
         if (!deferGtm) {
@@ -145,7 +149,6 @@ const gtagId = SITE.gtagId;
           events.forEach(function (ev) {
             window.addEventListener(ev, onInteract, { passive: true, once: true });
           });
-          window.setTimeout(loadTags, 2800);
         }
       })();
     </script>

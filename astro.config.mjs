@@ -6,6 +6,9 @@ export default defineConfig({
   site: 'https://drvitoroliveira.com',
   trailingSlash: 'always',
   output: 'static',
+  build: {
+    inlineStylesheets: 'always',
+  },
   integrations: [
     sitemap({
       filter: (page) =>
